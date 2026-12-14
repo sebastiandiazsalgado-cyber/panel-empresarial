@@ -58,8 +58,9 @@ $(() => {
   }
   function actualizar(){
     // Combinamos los tres criterios antes de calcular los indicadores.
-    const q = normal($('#q').val().trim()), z = $('#zona').val();
-    visibles = datos.filter(d => normal(d.nombre+' '+d.item).includes(q) &&
+    const palabras = normal($('#q').val().trim()).split(/\s+/);
+    const z = $('#zona').val();
+    visibles = datos.filter(d => palabras.every(p => normal(d.nombre+' '+d.item).includes(p)) &&
       (!z || d.zona===z) && (!solo || d.falta>0));
     fijo = null;
     $('#accion').stop(true,true).hide();
@@ -88,7 +89,7 @@ $(() => {
           tab.trigger('click').trigger('focus');
           document.getElementById('vistas').scrollIntoView({block:'nearest'});
         }).on('keydown',e=>{
-          if(e.key==='Enter'||e.key===' '){e.preventDefault();$(e.currentTarget).click();}
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();$(e.currentTarget).trigger('click');}
         });
     });
     $('#barras i').stop(true,true);
@@ -103,7 +104,7 @@ $(() => {
       const tr = $('<tr>').appendTo('tbody');
       fila(d).forEach(v => $('<td>').text(v).appendTo(tr));
       tr.children().last().toggleClass('falta',d.falta>0);
-      const btn = $('<button class="barra" aria-pressed="false">').text(vista==='logro'?d.nombre:d.item)
+      const btn = $('<button type="button" class="barra" aria-pressed="false">').text(vista==='logro'?d.nombre:d.item)
         .append($('<i>'),$('<span>').text(etiqueta(d)))
         .appendTo('#barras');
 
@@ -113,9 +114,10 @@ $(() => {
         .delay($.fx.off ? 0 : btn.index()*65).animate({width:100*valor(d)/max+'%'},650);
 
       // Hover y foco previsualizan. El clic fija o libera la selección.
+      // El efecto hover se activa con el puntero o con el foco del teclado.
       const entrar = () => { btn.addClass('activo'); mostrar(d); };
       const salir = () => { btn.removeClass('activo'); mostrar(fijo); };
-      btn.hover(entrar,salir).on('focus',entrar).on('blur',salir).on('click',()=>{
+      btn.on('mouseenter focus',entrar).on('mouseleave blur',salir).on('click',()=>{
         fijo = fijo===d ? null : d;
         $('.barra').attr('aria-pressed','false');
         btn.attr('aria-pressed',String(!!fijo));
@@ -134,7 +136,12 @@ $(() => {
     $(this).attr('aria-pressed','true');
     actualizar();
   });
-  $('#repetir').on('click',actualizar);
+  // Al repetir el efecto se recupera el producto seleccionado y su recomendación.
+  $('#repetir').on('click',()=>{
+    const elegido = fijo;
+    actualizar();
+    if(elegido) $('.barra').eq(visibles.indexOf(elegido)).trigger('click');
+  });
 
   // Input cubre pegado y teclado móvil. Keyup permite elegir el primer resultado.
   $('#q').on('input',actualizar).on('keyup',e=>{
@@ -158,7 +165,7 @@ $(() => {
   });
   $(document).on('keydown',e=>{
     if(e.key==='Escape') $('#reset').trigger('click');
-    if(e.key==='/' && e.target.id!=='q'){ e.preventDefault(); $('#q').focus(); }
+    if(e.key==='/' && e.target.id!=='q'){ e.preventDefault(); $('#q').trigger('focus'); }
   });
   // El botón informa si la tabla queda visible al terminar el efecto.
   $('#ver').on('click',function(){
