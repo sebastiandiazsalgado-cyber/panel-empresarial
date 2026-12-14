@@ -63,11 +63,26 @@ $(() => {
     const titulos = {venta:'Ventas por producto · MXN',stock:'Existencias · unidades',
       logro:'Cumplimiento por empleado · % de la meta'};
     $('#titulo').text(titulos[vista]);
+    const detalle = {venta:'Ventas y metas',stock:'Existencias y reposición',
+      logro:'Desempeño individual'};
+    $('#detalle').prev('h2').text(detalle[vista]);
     $('#barras').attr('class',vista);
     const suma = campo => visibles.reduce((s,d) => s+d[campo],0);
     const tarjetas = [['Ventas · MXN',dinero(suma('venta'))],['Inventario · uds.',suma('stock')],
       ['Cumplimiento',logro(suma('venta'),suma('meta'))],['Por reponer · uds.',suma('falta')]];
     $('#kpi').html(tarjetas.map(([t,v]) => '<div>'+t+'<b>'+v+'</b></div>').join(''));
+    // Las tarjetas ofrecen un segundo acceso a las mismas vistas del gráfico.
+    $('#kpi div').each(function(i){
+      const clave = ['venta','stock','logro','stock'][i];
+      $(this).attr({role:'button',tabindex:0}).css('cursor','pointer')
+        .on('click',()=> {
+          const tab = $('#vistas [data-v='+clave+']');
+          tab.trigger('click').trigger('focus');
+          document.getElementById('vistas').scrollIntoView({block:'nearest'});
+        }).on('keydown',e=>{
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();$(e.currentTarget).click();}
+        });
+    });
     $('#barras i').stop(true,true);
     $('#barras,tbody').empty();
     $('#info').text(visibles.length ? guia : 'Sin coincidencias. Prueba con otro filtro.');
