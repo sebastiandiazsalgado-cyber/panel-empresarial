@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
@@ -6,7 +6,7 @@
   <title>Nexo | Control comercial</title>
   <link rel="stylesheet" href="css/estilos.css?v=3">
   <script defer src="js/jquery.min.js"></script>
-  <script defer src="js/panel.js?v=4"></script>
+  <script defer src="js/panel.js?v=5"></script>
 </head>
 <body>
 <header><strong>▰ NEXO</strong> Control comercial <time datetime="2026-12">Diciembre de 2026</time></header>
@@ -19,17 +19,17 @@
       <option value="">Todas las sucursales</option>
       <option>Toluca</option><option>Metepec</option>
     </select>
-    <button id="alerta" aria-pressed="false">Solo faltantes</button>
-    <button id="reset">Restablecer · Esc</button>
-    <button id="csv">↓ Exportar CSV</button>
+    <button type="button" id="alerta" aria-pressed="false">Solo faltantes</button>
+    <button type="button" id="reset">Restablecer · Esc</button>
+    <button type="button" id="csv">↓ Exportar CSV</button>
   </nav>
   <section aria-label="Indicadores y accesos rápidos" id="kpi" aria-live="polite"></section>
   <article>
     <nav id="vistas" aria-label="Indicador del gráfico">
-      <button data-v="venta" aria-pressed="true">Ventas</button>
-      <button data-v="stock" aria-pressed="false">Inventario</button>
-      <button data-v="logro" aria-pressed="false">Rendimiento</button>
-      <button id="repetir">↻ Repetir animación</button>
+      <button type="button" data-v="venta" aria-pressed="true">Ventas</button>
+      <button type="button" data-v="stock" aria-pressed="false">Inventario</button>
+      <button type="button" data-v="logro" aria-pressed="false">Rendimiento</button>
+      <button type="button" id="repetir">↻ Repetir animación</button>
     </nav>
     <h2 id="titulo" aria-live="polite">Ventas por producto</h2>
     <small id="leyenda"></small>
@@ -38,14 +38,15 @@
     <div id="accion" role="status" style="display:none"></div>
   </article>
   <article>
-    <button id="ver" aria-expanded="true" aria-controls="detalle">Ocultar tabla −</button>
+    <button type="button" id="ver" aria-expanded="true" aria-controls="detalle">Ocultar tabla −</button>
     <h2>Desempeño individual</h2>
-    <div id="detalle" tabindex="0" role="region" aria-label="Tabla desplazable">
+    <section id="detalle" tabindex="0" aria-label="Tabla desplazable">
       <table aria-label="Resultados filtrados">
-      <thead><tr><th>Empleado</th><th>Sucursal</th><th>Producto</th>
-        <th>Ventas</th><th>Meta</th><th>Logro</th><th>Stock / mín.</th><th>Reponer</th>
+      <thead><tr><th scope="col">Empleado</th><th scope="col">Sucursal</th><th scope="col">Producto</th>
+        <th scope="col">Ventas</th><th scope="col">Meta</th><th scope="col">Logro</th><th scope="col">Stock / mín.</th><th scope="col">Reponer</th>
       </tr></thead><tbody></tbody>
-    </table></div>
+      </table>
+    </section>
   </article>
 </main>
 </body>
