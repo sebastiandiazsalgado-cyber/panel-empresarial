@@ -43,3 +43,16 @@ th{background:#f2f6fc;color:#445c76;font-size:13px}
   h1{font-size:25px}
   #info{min-height:52px}
 }
+
+/* El color distingue la vista. Los textos conservan el significado sin color. */
+#vistas{gap:7px;margin-bottom:18px}
+#vistas button{font-size:14px;padding:9px 13px}
+#repetir{margin-left:auto}
+#accion{padding:14px;background:#e2f6f1;color:#10584d;border-radius:9px;margin-top:10px}
+#barras.stock i{background:#078677}
+#barras.logro i{background:#7253be}
+#barras i.riesgo{background:#cf661a}
+#barras .barra[aria-pressed=true]{background:#153b66;color:white}
+#barras .barra[aria-pressed=true] i{background:#69dfcb}
+#barras .activo{box-shadow:inset 4px 0 #008978}
+@media(max-width:760px){#vistas button{flex:1 1 120px}}
