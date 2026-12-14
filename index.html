@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexo | Control comercial</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script defer src="js/jquery.min.js"></script>
+  <script defer src="js/panel.js"></script>
+</head>
+<body>
+<header><strong>▰ NEXO</strong> Control comercial <time></time></header>
+<main>
+  <small>DICIEMBRE 2026　 /　 DATOS SIMULADOS</small>
+  <h1>Resumen de operaciones</h1>
+  <nav aria-label="Filtros">
+    <input id="q" type="search" aria-label="Buscar" placeholder="Producto o empleado  ( / )">
+    <select id="zona" aria-label="Sucursal">
+      <option value="">Todas las sucursales</option>
+      <option>Toluca</option><option>Metepec</option>
+    </select>
+    <button id="alerta" aria-pressed="false">Solo faltantes</button>
+    <button id="reset">Restablecer · Esc</button>
+    <button id="csv">↓ Exportar CSV</button>
+  </nav>
+  <section id="kpi" aria-live="polite"></section>
+  <article>
+    <h2>Ventas por producto <small>MXN</small></h2>
+    <p id="info" aria-live="polite"></p>
+    <div id="barras"></div>
+  </article>
+  <article>
+    <button id="ver" aria-expanded="true" aria-controls="detalle">Ocultar tabla −</button>
+    <h2>Desempeño individual</h2>
+    <div id="detalle"><table>
+      <thead><tr><th>Empleado</th><th>Sucursal</th><th>Producto</th>
+        <th>Ventas</th><th>Meta</th><th>Logro</th><th>Stock / mín.</th><th>Reponer</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+  </article>
+</main>
+</body>
+</html>
