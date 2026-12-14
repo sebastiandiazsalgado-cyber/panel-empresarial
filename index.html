@@ -25,9 +25,16 @@
   </nav>
   <section id="kpi" aria-live="polite"></section>
   <article>
-    <h2>Ventas por producto <small>MXN</small></h2>
+    <nav id="vistas" aria-label="Indicador del gráfico">
+      <button data-v="venta" aria-pressed="true">Ventas</button>
+      <button data-v="stock" aria-pressed="false">Inventario</button>
+      <button data-v="logro" aria-pressed="false">Rendimiento</button>
+      <button id="repetir">↻ Repetir animación</button>
+    </nav>
+    <h2 id="titulo">Ventas por producto</h2>
     <p id="info" aria-live="polite"></p>
     <div id="barras"></div>
+    <div id="accion" role="status" style="display:none"></div>
   </article>
   <article>
     <button id="ver" aria-expanded="true" aria-controls="detalle">Ocultar tabla −</button>
