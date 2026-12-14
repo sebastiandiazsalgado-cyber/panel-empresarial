@@ -1,0 +1,45 @@
+/* Estructura y paleta compartida */
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fa;color:#142c47;font:15px Arial,sans-serif}
+header,nav,#kpi{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{background:#102945;color:white;padding:18px 6%}
+strong{color:#64eed4;font-size:21px;letter-spacing:2px}
+time,#csv{margin-left:auto}
+main{width:90%;max-width:1120px;margin:28px auto}
+small{color:#31628c;font-size:12px;letter-spacing:1px}
+h1{margin:6px 0 20px}
+h2{font-size:19px;margin:4px 0 16px}
+button,input,select{font:inherit;color:inherit;padding:11px;border:1px solid #cfdae7;
+  border-radius:9px;background:white;max-width:100%}
+button{cursor:pointer;transition:background .2s}
+button:hover,.activo{background:#e1f5f2}
+#csv,[aria-pressed=true]{background:#1555bf;color:white}
+article,section div{background:white;border:1px solid #dce5ef;border-radius:15px;
+  padding:19px;margin-top:16px;box-shadow:0 4px 12px #17355906}
+section div{flex:1;min-width:185px;border-top:4px solid #286ae5}
+section div:nth-child(2){border-color:#079e94}
+section div:last-child{border-color:#ed9c38}
+b{display:block;font-size:28px;margin-top:6px}
+/* Barras comparables y tabla de seguimiento */
+#info{color:#355775}
+.barra{display:grid;grid-template-columns:110px 1fr 95px;align-items:center;
+  width:100%;border:0;text-align:left;padding:7px}
+i{height:15px;background:linear-gradient(90deg,#2455c4,#289bdd);border-radius:4px}
+.activo i,[aria-pressed=true] i{background:#088579}
+span{text-align:right}
+#ver{float:right;padding:6px;font-size:14px}
+#detalle{overflow:auto;clear:both}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+td,th{padding:11px;border-bottom:1px solid #e7edf5}
+th{background:#f2f6fc;color:#445c76;font-size:13px}
+.falta{color:#a34506;background:#fff1dc;font-weight:bold}
+@media(max-width:760px){
+  nav>*{flex:1 1 145px}
+  header,nav,#kpi{gap:7px}
+  time{font-size:12px}
+  article,section div{padding:12px}
+  .barra{grid-template-columns:85px 1fr 77px;font-size:13px}
+  #ver{float:none;margin-bottom:10px}
+  h1{font-size:25px}
+  #info{min-height:52px}
+}
