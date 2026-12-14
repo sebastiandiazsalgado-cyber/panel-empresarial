@@ -20,11 +20,14 @@ $(() => {
   $.fx.off = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // El reloj usa la fecha y hora locales del dispositivo.
-  function reloj(){ $('time').text(new Date().toLocaleString('es-MX')); }
+  function reloj(){
+    const hoy = new Date();
+    $('time').attr('datetime',hoy.toISOString()).text(hoy.toLocaleString('es-MX'));
+  }
   reloj();
   setInterval(reloj,1000);
 
-  // La misma fila alimenta tanto la tabla como la descarga.
+  // Formateamos los valores para la tabla en pantalla.
   function fila(d){
     return [d.nombre,d.zona,d.item,dinero(d.venta),dinero(d.meta),
       logro(d.venta,d.meta),d.stock+' / '+d.min,d.falta];
@@ -63,6 +66,9 @@ $(() => {
     const titulos = {venta:'Ventas por producto · MXN',stock:'Existencias · unidades',
       logro:'Cumplimiento por empleado · % de la meta'};
     $('#titulo').text(titulos[vista]);
+    const leyendas = {venta:'Importes en pesos mexicanos',stock:'Naranja · por debajo del mínimo',
+      logro:'Naranja · cumplimiento menor al 100 %'};
+    $('#leyenda').text(leyendas[vista]+' · Registros: '+visibles.length);
     const detalle = {venta:'Ventas y metas',stock:'Existencias y reposición',
       logro:'Desempeño individual'};
     $('#detalle').prev('h2').text(detalle[vista]);
@@ -76,6 +82,8 @@ $(() => {
       const clave = ['venta','stock','logro','stock'][i];
       $(this).attr({role:'button',tabindex:0}).css('cursor','pointer')
         .on('click',()=> {
+          // Por reponer lleva directamente a las filas que requieren compra.
+          if(i===3){ solo = true; $('#alerta').attr('aria-pressed','true'); }
           const tab = $('#vistas [data-v='+clave+']');
           tab.trigger('click').trigger('focus');
           document.getElementById('vistas').scrollIntoView({block:'nearest'});
@@ -86,7 +94,8 @@ $(() => {
     $('#barras i').stop(true,true);
     $('#barras,tbody').empty();
     $('#info').text(visibles.length ? guia : 'Sin coincidencias. Prueba con otro filtro.');
-    $('#csv').prop('disabled',!visibles.length);
+    $('#csv,#repetir').prop('disabled',!visibles.length);
+    if(!visibles.length) $('tbody').append('<tr><td colspan="8">Sin resultados</td></tr>');
 
     // Las barras se escalan respecto del valor máximo del conjunto visible.
     const max = Math.max(1,...visibles.map(valor));
@@ -139,6 +148,8 @@ $(() => {
   });
   $('#reset').on('click',()=>{
     $('#q,#zona').val('');
+    $('#detalle').stop(true,true).show().scrollLeft(0);
+    $('#ver').attr('aria-expanded','true').text('Ocultar tabla −');
     vista = 'venta';
     $('[data-v]').attr('aria-pressed','false').first().attr('aria-pressed','true');
     solo = false;
@@ -156,9 +167,13 @@ $(() => {
     $(this).attr('aria-expanded',String(abrir)).text(abrir?'Ocultar tabla −':'Mostrar tabla +');
   });
 
-  // Exportamos únicamente las filas filtradas. Las comillas protegen los importes.
+  // Exportamos únicamente las filas filtradas. Se conserva el orden de la tabla.
   $('#csv').on('click',()=>{
-    const filas = [$('th').map((_,t)=>t.textContent).get(),...visibles.map(fila)];
+    // Los importes son numéricos. Separar stock y mínimo evita fechas en Excel.
+    const cabecera = ['Empleado','Sucursal','Producto','Ventas MXN','Meta MXN',
+      'Logro','Existencias','Mínimo','Reponer'];
+    const filas = [cabecera,...visibles.map(d=>[d.nombre,d.zona,d.item,d.venta,
+      d.meta,logro(d.venta,d.meta),d.stock,d.min,d.falta])];
     const csv = filas.map(r=>r.map(v=>'"'+v+'"').join(',')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
