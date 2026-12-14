@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nexo | Control comercial</title>
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/estilos.css?v=3">
   <script defer src="js/jquery.min.js"></script>
-  <script defer src="js/panel.js"></script>
+  <script defer src="js/panel.js?v=3"></script>
 </head>
 <body>
 <header><strong>▰ NEXO</strong> Control comercial <time></time></header>
@@ -31,7 +31,7 @@
       <button data-v="logro" aria-pressed="false">Rendimiento</button>
       <button id="repetir">↻ Repetir animación</button>
     </nav>
-    <h2 id="titulo">Ventas por producto</h2>
+    <h2 id="titulo" aria-live="polite">Ventas por producto</h2>
     <p id="info" aria-live="polite"></p>
     <div id="barras"></div>
     <div id="accion" role="status" style="display:none"></div>
